@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tempcontrol"
+version = "1.0"
+description = "Настольная система учёта сигналов о превышении температуры"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "PySide6>=6.8,<7",
+    "SQLAlchemy>=2,<3",
+    "psycopg[binary]>=3,<4",
+    "openpyxl>=3.1,<3.2",
+    "tzlocal>=5.2,<6",
+    "tzdata",
+]
+
+[project.scripts]
+tempcontrol = "tempcontrol.app:main"
+
+[tool.setuptools.package-data]
+tempcontrol = ["roles.sql"]
